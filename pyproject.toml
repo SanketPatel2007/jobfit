@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobfit"
+version = "0.1.0"
+description = "Resume-to-job matching: embeddings + FAISS retrieval, skill-overlap re-ranking, skill-gap explanations."
+readme = "README.md"
+requires-python = ">=3.11"
+# Dependencies live in requirements.txt / requirements-dev.txt.
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebooks: starter imports are used in cells you fill in, and imports may come later.
+"*.ipynb" = ["E402", "E501", "F401"]
