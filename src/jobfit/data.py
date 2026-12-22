@@ -21,7 +21,7 @@ MIN_DESCRIPTION_WORDS = 30
 
 # A title must match TECH_TITLE and must not match NOT_TECH_TITLE.
 TECH_TITLE = re.compile(
-    r"\b(software|developer|programmer|full[ -]?stack|front[ -]?end|back[ -]?end|devops|sre|"
+    r"(?<!\w)(software|developer|programmer|full[ -]?stack|front[ -]?end|back[ -]?end|devops|sre|"
     r"site reliability|cloud|data (scientist|engineer|analyst|architect|science|analytics)|"
     r"machine learning|deep learning|ml|mlops|ai|artificial intelligence|nlp|computer vision|"
     r"business intelligence|bi (analyst|developer|engineer)|analytics engineer|"

@@ -79,7 +79,7 @@ scripts/      the commands you run, in order: sample data, prepare, index, label
 src/jobfit/   the library: data, skills, embeddings, search, rerank, resume, pipeline, evaluate
 notebooks/    a deduplication exercise (solution in src/jobfit/data.py)
 tests/        pytest tests, no downloads needed
-docs/         project guide (PDF), datasheet, labelling guide
+docs/         JobFit_Guide.pdf (every line of code explained), datasheet, labelling guide
 data/         local only, git-ignored
 ```
 

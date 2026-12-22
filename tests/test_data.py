@@ -17,6 +17,7 @@ from jobfit.data import (
         ("Senior Data Engineer", True),
         ("Machine Learning Intern", True),
         ("Full-Stack Developer", True),
+        ("Senior .NET Lead", True),
         ("Sales Engineer, Cloud", False),
         ("Data Entry Clerk", False),
         ("Registered Nurse", False),
