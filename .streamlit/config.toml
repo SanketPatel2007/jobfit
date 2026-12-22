@@ -1,0 +1,3 @@
+# The largest resume the page accepts, in megabytes.
+[server]
+maxUploadSize = 5
