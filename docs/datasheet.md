@@ -1,6 +1,6 @@
 # Datasheet: JobFit job corpus
 
-_Fill this in during week 1. Every number here should come from your notebook output._
+_Fill this in after running `python scripts/prepare_data.py`. It prints the size table for you._
 
 ## Source
 - Dataset: LinkedIn Job Postings 2023–24 (Kaggle, arshkon)
@@ -11,17 +11,21 @@ _Fill this in during week 1. Every number here should come from your notebook ou
 ## Size
 | Step | Rows |
 | --- | --- |
-| Raw postings | |
-| After dropping missing title/description | |
-| After filtering to tech and data roles | |
-| After exact-duplicate removal | |
-| After near-duplicate removal (MinHash, threshold = ?) | |
+| Raw posts | |
+| Tech and data titles | |
+| Usable title and description | |
+| After exact duplicates | |
+| After near duplicates | |
+| Saved | |
 
 ## Cleaning steps
-1.
+1. Keep posts whose title matches the tech rule in `src/jobfit/data.py`.
+2. Remove HTML tags and extra spaces, drop descriptions under 30 words.
+3. Drop posts with the same description, keeping the earliest.
+4. Drop posts with an estimated Jaccard similarity of 0.8 or more (5-word shingles, MinHash).
 
 ## How "tech and data role" is defined
--
+- By the title only: `TECH_TITLE` must match and `NOT_TECH_TITLE` must not.
 
 ## Known biases and gaps
 - Geography:

@@ -1,4 +1,4 @@
-"""Project paths and settings in one place, so notebooks and the app agree."""
+"""Project paths and settings in one place, so notebooks, scripts and the app agree."""
 
 import os
 from pathlib import Path
@@ -14,7 +14,18 @@ LINKEDIN_DIR = RAW_DIR / "linkedin"
 RESUMES_DIR = RAW_DIR / "resumes"
 ESCO_DIR = RAW_DIR / "esco"
 
-# Output of week 1 (notebooks/01_load_and_dedup.ipynb).
+# Step 1 writes this file, step 2 reads it.
 JOBS_CLEAN_PATH = PROCESSED_DIR / "jobs_clean.parquet"
+
+# Step 2 writes this folder (vectors + skills), the app reads it.
+INDEX_DIR = PROCESSED_DIR / "index"
+
+# Hand labelling and evaluation.
+LABEL_PAIRS_PATH = PROCESSED_DIR / "label_pairs.parquet"
+LABELS_PATH = PROCESSED_DIR / "labels.csv"
+RERANKER_PATH = PROCESSED_DIR / "reranker.joblib"
+RESULTS_PATH = PROCESSED_DIR / "results.csv"
+
+EMBED_MODEL = os.getenv("JOBFIT_EMBED_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 
 RANDOM_SEED = 42
